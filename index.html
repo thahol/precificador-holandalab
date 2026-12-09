@@ -100,35 +100,35 @@ select option{color:#1B1230;background:#fff}
 .iconbtn{width:44px;height:44px;padding:0}
 
 /* cartão de preço */
-.summary{position:sticky;top:20px}
+.summary{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border-radius:20px;scrollbar-width:none}.summary::-webkit-scrollbar{display:none}
 .price-card{background:var(--hero-bg);color:var(--hero-ink);border:1px solid var(--hero-line);border-radius:20px;overflow:hidden}
-.price-head{padding:24px 24px 18px}
+.price-head{padding:16px 20px 12px}
 .price-head .k{font-family:var(--font-num);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted)}
-.price{font-family:var(--font-disp);font-weight:600;font-size:54px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:8px 0 10px}
-.price .cur{font-family:var(--font-disp);font-size:22px;font-weight:500;letter-spacing:0;color:var(--hero-muted);margin-right:4px}
-.price-sub{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--hero-muted)}
+.price{font-family:var(--font-disp);font-weight:600;font-size:44px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0 6px}
+.price .cur{font-family:var(--font-disp);font-size:20px;font-weight:500;letter-spacing:0;color:var(--hero-muted);margin-right:4px}
+.price-sub{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--hero-muted)}
 .price-sub b{color:var(--hero-ink);font-family:var(--font-num);font-weight:500}
 .price-card .good{color:var(--hero-good)!important}.price-card .bad{color:var(--hero-bad)!important}
 .good{color:var(--good)!important}.bad{color:var(--bad)!important}
-.bar{display:flex;height:48px;margin:0 24px;border-radius:10px;overflow:hidden;background:var(--hero-track);gap:2px}
+.bar{display:flex;height:22px;margin:0 20px;border-radius:10px;overflow:hidden;background:var(--hero-track);gap:2px}
 .seg{position:relative;min-width:0;transition:flex-basis .3s}
-.legend{list-style:none;margin:16px 0 0;padding:0 24px 6px}
-.legend li{display:grid;grid-template-columns:12px 1fr auto 52px;gap:10px;align-items:center;padding:7px 0;font-size:13.5px;border-bottom:1px solid var(--hero-line)}
+.legend{list-style:none;margin:10px 0 0;padding:0 20px 4px}
+.legend li{display:grid;grid-template-columns:12px 1fr auto 52px;gap:10px;align-items:center;padding:4px 0;font-size:13px;border-bottom:1px solid var(--hero-line)}
 .legend li:last-child{border-bottom:0}
 .legend .sw{width:12px;height:12px;border-radius:3px}
 .legend .v{font-family:var(--font-num);font-variant-numeric:tabular-nums}
 .legend .p{font-family:var(--font-num);color:var(--hero-muted);text-align:right;font-size:12.5px}
-.legend li.total{font-weight:700;border-top:1px solid var(--hero-line);margin-top:4px;padding-top:11px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hero-line);border-top:1px solid var(--hero-line);margin-top:14px}
-.stat{background:var(--hero-bg);padding:14px 24px}
-.stat .k{font-size:12px;color:var(--hero-muted);font-weight:600}
-.stat .v{font-family:var(--font-num);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums;margin-top:2px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;padding:18px 24px;border-top:1px solid var(--hero-line)}
-.actions .btn{flex:1 1 auto}
+.legend li.total{font-weight:700;border-top:1px solid var(--hero-line);margin-top:2px;padding-top:7px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hero-line);border-top:1px solid var(--hero-line);margin-top:8px}
+.stat{background:var(--hero-bg);padding:8px 20px}
+.stat .k{font-size:11px;color:var(--hero-muted);font-weight:600}
+.stat .v{font-family:var(--font-num);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;margin-top:0}
+.actions{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--hero-line)}
+.actions .btn{flex:1 1 auto;padding:8px 10px;font-size:13px}.actions .btn.primary{flex:1 1 100%}
 .price-card .btn:not(.primary){background:transparent;border-color:var(--hero-line);color:var(--hero-ink)}
 .price-card .btn:not(.primary):hover{background:rgba(255,255,255,.08)}
 .price-card .btn.ghost{border-color:transparent;color:var(--hero-muted)}
-.warn{margin:0 24px 16px;padding:10px 14px;border-radius:10px;background:rgba(255,138,126,.14);color:var(--hero-ink);font-size:13px;border:1px solid rgba(255,138,126,.35)}
+.warn{margin:0 20px 10px;padding:10px 14px;border-radius:10px;background:rgba(255,138,126,.14);color:var(--hero-ink);font-size:13px;border:1px solid rgba(255,138,126,.35)}
 .warn:empty{display:none}
 .msgbox{padding:0 24px 20px}
 .msgbox textarea{width:100%;min-height:140px;background:rgba(255,255,255,.06);color:var(--hero-ink);border:1px solid var(--hero-line);border-radius:10px;padding:12px;font-size:13.5px;resize:vertical}
@@ -168,10 +168,10 @@ textarea.bk{width:100%;min-height:96px;background:var(--surface-2);border:1px so
   .wrap{padding:0 16px}.top-in{padding:12px 16px}
   main{padding-top:28px}
   .card{padding:18px;border-radius:14px}
-  .price{font-size:44px}
-  .price-head,.actions,.stat{padding-left:18px;padding-right:18px}
-  .bar,.legend,.warn,.msgbox{margin-left:18px;margin-right:18px;padding-left:0;padding-right:0}
-  .legend{margin-left:0;margin-right:0;padding-left:18px;padding-right:18px}
+  .price{font-size:40px}
+  .price-head,.actions,.stat{padding-left:16px;padding-right:16px}
+  .bar,.legend,.warn,.msgbox{margin-left:16px;margin-right:16px;padding-left:0;padding-right:0}
+  .legend{margin-left:0;margin-right:0;padding-left:16px;padding-right:16px}
   .msgbox{margin:0;padding:0 18px 18px}
   .rowline.manual{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .rowline.manual .iconbtn{grid-column:2;justify-self:end}
@@ -565,7 +565,7 @@ function renderSummary(){
   SEGS.forEach(function(sg){
     var v=vals[sg[0]],w=R.P>0?v/R.P*100:0,shown=sg[0]==='profit'?R.profit:v;
     if(v>0.0001)bar+='<div class="seg" style="flex:0 0 '+w.toFixed(3)+'%;background:var(--c-'+sg[0]+')" title="'+esc(sg[1])+': '+money(v)+'"></div>';
-    leg+='<li><span class="sw" style="background:var(--c-'+sg[0]+')"></span><span>'+sg[1]+'</span><span class="v">'+money(shown)+'</span><span class="p">'+pct(R.P>0?shown/R.P:0)+'</span></li>';
+    if(Math.abs(shown)>0.0001)leg+='<li><span class="sw" style="background:var(--c-'+sg[0]+')"></span><span>'+sg[1]+'</span><span class="v">'+money(shown)+'</span><span class="p">'+pct(R.P>0?shown/R.P:0)+'</span></li>';
   });
   leg+='<li class="total"><span></span><span>Preço de venda</span><span class="v">'+money(R.P)+'</span><span class="p">100%</span></li>';
   $('s-bar').innerHTML=bar;$('s-legend').innerHTML=leg;
