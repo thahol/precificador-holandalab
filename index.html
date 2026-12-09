@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precificador Holanda Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2246%22%20fill%3D%22%231B1230%22/%3E%3Cg%20transform%3D%22translate%2820.76%2023.81%29%20scale%280.7619%29%22%3E%3Cpath%20d%3D%22M32%2044C32%2028.54%2044.54%2016%2060%2016C75.46%2016%2088%2028.54%2088%2044V74.04C73.49%2084.16%2064%20100.97%2064%20120V161C64%20168.97%2068.06%20176%2074.22%20180.13C70.05%20182.59%2065.19%20184%2060%20184C44.54%20184%2032%20171.46%2032%20156Z%22%20fill%3D%22%23FF4D8D%22/%3E%3Cpath%20d%3D%22M64%20120C64%20100.97%2073.49%2084.16%2088%2074.04V156C88%20166.27%2082.47%20175.25%2074.22%20180.13C68.06%20176%2064%20168.97%2064%20161Z%22%20fill%3D%22%23133B61%22/%3E%3Cpath%20d%3D%22M74.22%20180.13C82.47%20175.25%2088%20166.27%2088%20156V74.04C93.57%2070.16%2099.87%2067.26%20106.66%2065.6C112.02%2078.74%20124.93%2088%20140%2088C147.69%2088%20154.81%2085.59%20160.66%2081.49C170.17%2091.53%20176%20105.08%20176%20120V161C176%20173.7%20165.7%20184%20153%20184C140.3%20184%20130%20173.7%20130%20161V128C130%20122.48%20125.52%20118%20120%20118C114.48%20118%20110%20122.48%20110%20128V161C110%20173.7%2099.7%20184%2087%20184C82.27%20184%2077.88%20182.57%2074.22%20180.13Z%22%20fill%3D%22%2313C2B0%22/%3E%3Cpath%20d%3D%22M160.66%2081.49C154.81%2085.59%20147.69%2088%20140%2088C124.93%2088%20112.02%2078.74%20106.66%2065.6C110.93%2064.55%20115.4%2064%20120%2064C136.01%2064%20150.45%2070.72%20160.66%2081.49Z%22%20fill%3D%22%23139108%22/%3E%3Cpath%20d%3D%22M104%2052C104%2032.12%20120.12%2016%20140%2016C159.88%2016%20176%2032.12%20176%2052C176%2064.2%20169.93%2074.98%20160.66%2081.49C150.45%2070.72%20136.01%2064%20120%2064C115.4%2064%20110.93%2064.55%20106.66%2065.6C104.94%2061.4%20104%2056.81%20104%2052Z%22%20fill%3D%22%23FFBE0B%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F1E6;--surface:#FFFCF6;--surface-2:#F1EADC;--ink:#1B1230;--muted:#5F5675;--line:#E3D9C8;
+  --brand:#1B1230;--accent:#FF4D8D;--accent-ink:#1B1230;--accent-soft:#FFE1EC;
+  --good:#0F7A3A;--bad:#B3261E;--warn:#8A5A00;
+  --hero-bg:#1B1230;--hero-ink:#F7F1E6;--hero-muted:#B9AFCF;--hero-line:rgba(247,241,230,.16);--hero-track:rgba(247,241,230,.08);
+  --hero-good:#35D07F;--hero-bad:#FF8A7E;--shadow:none;
+  --c-fil:#FF4D8D;--c-en:#FFBE0B;--c-mach:#4F8FD6;--c-fail:#B5476B;--c-lab:#13C2B0;--c-ext:#9B8FD0;--c-fees:#8C84A6;--c-profit:#35D07F;
+  --lab:#133B61;
+  --font-ui:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-num:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-disp:'Outfit',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1230;--surface:#271C42;--surface-2:#2F2352;--ink:#F7F1E6;--muted:#B9AFCF;--line:#3B2E5E;
+    --brand:#130B22;--accent:#FF4D8D;--accent-ink:#1B1230;--accent-soft:#3F2147;
+    --good:#35D07F;--bad:#FF8A7E;--warn:#FFBE0B;
+    --hero-bg:#130B22;--shadow:none;--lab:#13C2B0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1230;--surface:#271C42;--surface-2:#2F2352;--ink:#F7F1E6;--muted:#B9AFCF;--line:#3B2E5E;
+  --brand:#130B22;--accent:#FF4D8D;--accent-ink:#1B1230;--accent-soft:#3F2147;
+  --good:#35D07F;--bad:#FF8A7E;--warn:#FFBE0B;
+  --hero-bg:#130B22;--shadow:none;--lab:#13C2B0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* topo */
+header.top{background:var(--surface);position:relative;border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 24px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .mark{display:block;flex:none;width:30px;height:35px}
+.brand-t{display:flex;flex-direction:column;line-height:1.1}
+.wm{font-family:var(--font-disp);font-size:28px;line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.wm-h{font-weight:300}.wm-l{font-weight:600;color:var(--lab)}
+.brand-k{margin-top:6px;font-family:var(--font-num);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;margin-left:auto;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+nav.tabs a{padding:8px 16px;border-radius:9px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{background:var(--brand);color:#F7F1E6}
+main{padding:34px 0 120px}
+.panel[hidden]{display:none}
+
+/* estrutura */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h2{margin:0;font-family:var(--font-disp);font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.card h2::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.card p.sub{margin:4px 0 18px;color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* campos */
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f .lb{font-size:13px;font-weight:600;color:var(--ink)}
+.f small{font-size:12px;color:var(--muted);line-height:1.35}
+.inp{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:0 12px;min-width:0;transition:border-color .15s,box-shadow .15s,background .15s}
+.inp:hover{border-color:color-mix(in srgb,var(--muted) 45%,var(--line))}
+.inp:focus-within{background:var(--surface);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.inp i{font-style:normal;color:var(--muted);font-size:13px;font-family:var(--font-num);white-space:nowrap}
+.inp input,.inp select{flex:1;min-width:0;background:transparent;border:0;outline:0;height:44px;padding:0;font-family:var(--font-num);font-size:15px}
+.inp input.txt{font-family:var(--font-ui)}
+.inp select{font-family:var(--font-ui);cursor:pointer;text-overflow:ellipsis}
+.f.big .inp input{font-family:var(--font-ui);font-size:18px;font-weight:600}
+select option{color:#1B1230;background:#fff}
+.rowline{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 44px;gap:12px;align-items:end;margin-bottom:12px}
+.rowline.manual{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 44px}
+
+/* botões */
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,transform .05s}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07);background:var(--accent)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);background:var(--surface-2)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--bad)}
+.iconbtn{width:44px;height:44px;padding:0}
+
+/* cartão de preço */
+.summary{position:sticky;top:20px}
+.price-card{background:var(--hero-bg);color:var(--hero-ink);border:1px solid var(--hero-line);border-radius:20px;overflow:hidden}
+.price-head{padding:24px 24px 18px}
+.price-head .k{font-family:var(--font-num);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-muted)}
+.price{font-family:var(--font-disp);font-weight:600;font-size:54px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:8px 0 10px}
+.price .cur{font-family:var(--font-disp);font-size:22px;font-weight:500;letter-spacing:0;color:var(--hero-muted);margin-right:4px}
+.price-sub{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--hero-muted)}
+.price-sub b{color:var(--hero-ink);font-family:var(--font-num);font-weight:500}
+.price-card .good{color:var(--hero-good)!important}.price-card .bad{color:var(--hero-bad)!important}
+.good{color:var(--good)!important}.bad{color:var(--bad)!important}
+.bar{display:flex;height:48px;margin:0 24px;border-radius:10px;overflow:hidden;background:var(--hero-track);gap:2px}
+.seg{position:relative;min-width:0;transition:flex-basis .3s}
+.legend{list-style:none;margin:16px 0 0;padding:0 24px 6px}
+.legend li{display:grid;grid-template-columns:12px 1fr auto 52px;gap:10px;align-items:center;padding:7px 0;font-size:13.5px;border-bottom:1px solid var(--hero-line)}
+.legend li:last-child{border-bottom:0}
+.legend .sw{width:12px;height:12px;border-radius:3px}
+.legend .v{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.legend .p{font-family:var(--font-num);color:var(--hero-muted);text-align:right;font-size:12.5px}
+.legend li.total{font-weight:700;border-top:1px solid var(--hero-line);margin-top:4px;padding-top:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hero-line);border-top:1px solid var(--hero-line);margin-top:14px}
+.stat{background:var(--hero-bg);padding:14px 24px}
+.stat .k{font-size:12px;color:var(--hero-muted);font-weight:600}
+.stat .v{font-family:var(--font-num);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums;margin-top:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;padding:18px 24px;border-top:1px solid var(--hero-line)}
+.actions .btn{flex:1 1 auto}
+.price-card .btn:not(.primary){background:transparent;border-color:var(--hero-line);color:var(--hero-ink)}
+.price-card .btn:not(.primary):hover{background:rgba(255,255,255,.08)}
+.price-card .btn.ghost{border-color:transparent;color:var(--hero-muted)}
+.warn{margin:0 24px 16px;padding:10px 14px;border-radius:10px;background:rgba(255,138,126,.14);color:var(--hero-ink);font-size:13px;border:1px solid rgba(255,138,126,.35)}
+.warn:empty{display:none}
+.msgbox{padding:0 24px 20px}
+.msgbox textarea{width:100%;min-height:140px;background:rgba(255,255,255,.06);color:var(--hero-ink);border:1px solid var(--hero-line);border-radius:10px;padding:12px;font-size:13.5px;resize:vertical}
+
+/* tabelas */
+.tbl-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+table.t th{font-size:12px;font-weight:700;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface-2)}
+table.t th:first-child{border-top-left-radius:8px}table.t th:last-child{border-top-right-radius:8px}
+table.t td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t tbody tr:last-child td{border-bottom:0}
+table.t td.n,table.t th.n{text-align:right;font-family:var(--font-num);font-variant-numeric:tabular-nums}
+table.t tr.sel td{background:var(--accent-soft)}
+table.t tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+table.t input,table.t select{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;min-width:70px;outline:0}
+table.t input:focus,table.t select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface)}
+table.t input.num{font-family:var(--font-num);text-align:right}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted)}
+.empty{padding:36px;text-align:center;color:var(--muted);background:var(--surface-2);border-radius:12px}
+textarea.bk{width:100%;min-height:96px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--font-num);font-size:12px}
+.sect-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.dock{display:none}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .summary{position:static}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;background:var(--hero-bg);color:var(--hero-ink);border:1px solid var(--hero-line);border-radius:16px;padding:12px 14px 12px 18px;align-items:center;gap:12px;justify-content:space-between}
+  .dock .dp{font-family:var(--font-disp);font-weight:600;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+  .dock .dl{font-size:11.5px;color:var(--hero-muted);font-weight:600}
+  .dock .btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  nav.tabs{margin-left:0;width:100%;justify-content:space-between}
+  nav.tabs a{flex:1;text-align:center;padding:8px 6px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}.top-in{padding:12px 16px}
+  main{padding-top:28px}
+  .card{padding:18px;border-radius:14px}
+  .price{font-size:44px}
+  .price-head,.actions,.stat{padding-left:18px;padding-right:18px}
+  .bar,.legend,.warn,.msgbox{margin-left:18px;margin-right:18px;padding-left:0;padding-right:0}
+  .legend{margin-left:0;margin-right:0;padding-left:18px;padding-right:18px}
+  .msgbox{margin:0;padding:0 18px 18px}
+  .rowline.manual{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rowline.manual .iconbtn{grid-column:2;justify-self:end}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="mark" viewBox="30 14 148 172" role="img" aria-label="Símbolo Holanda Lab"><path d="M32 44C32 28.54 44.54 16 60 16C75.46 16 88 28.54 88 44V74.04C73.49 84.16 64 100.97 64 120V161C64 168.97 68.06 176 74.22 180.13C70.05 182.59 65.19 184 60 184C44.54 184 32 171.46 32 156Z" fill="#FF4D8D"/><path d="M64 120C64 100.97 73.49 84.16 88 74.04V156C88 166.27 82.47 175.25 74.22 180.13C68.06 176 64 168.97 64 161Z" fill="#133B61"/><path d="M74.22 180.13C82.47 175.25 88 166.27 88 156V74.04C93.57 70.16 99.87 67.26 106.66 65.6C112.02 78.74 124.93 88 140 88C147.69 88 154.81 85.59 160.66 81.49C170.17 91.53 176 105.08 176 120V161C176 173.7 165.7 184 153 184C140.3 184 130 173.7 130 161V128C130 122.48 125.52 118 120 118C114.48 118 110 122.48 110 128V161C110 173.7 99.7 184 87 184C82.27 184 77.88 182.57 74.22 180.13Z" fill="#13C2B0"/><path d="M160.66 81.49C154.81 85.59 147.69 88 140 88C124.93 88 112.02 78.74 106.66 65.6C110.93 64.55 115.4 64 120 64C136.01 64 150.45 70.72 160.66 81.49Z" fill="#139108"/><path d="M104 52C104 32.12 120.12 16 140 16C159.88 16 176 32.12 176 52C176 64.2 169.93 74.98 160.66 81.49C150.45 70.72 136.01 64 120 64C115.4 64 110.93 64.55 106.66 65.6C104.94 61.4 104 56.81 104 52Z" fill="#FFBE0B"/></svg>
+      <div class="brand-t"><span class="wm" aria-label="holanda lab"><span class="wm-h">holanda</span><span class="wm-l"> lab</span></span><span class="brand-k">Precificador</span></div>
+    </div>
+    <nav class="tabs" aria-label="Seções">
+      <a href="#calculadora" data-tab="calculadora">Calculadora</a>
+      <a href="#biblioteca" data-tab="biblioteca">Biblioteca</a>
+      <a href="#orcamentos" data-tab="orcamentos">Orçamentos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ CALCULADORA ============ -->
+  <section id="panel-calculadora" class="panel" hidden>
+    <div class="layout">
+      <div class="stack" id="form"></div>
+      <aside class="summary" id="resumo" aria-label="Resumo do preço">
+        <div class="price-card">
+          <div class="price-head">
+            <div class="k" id="s-k">Preço sugerido por peça</div>
+            <div class="price" id="s-price">R$ 0,00</div>
+            <div class="price-sub" id="s-sub"></div>
+          </div>
+          <div class="warn" id="s-warn"></div>
+          <div class="bar" id="s-bar" role="img" aria-label="Composição do preço"></div>
+          <ul class="legend" id="s-legend"></ul>
+          <div class="stats" id="s-stats"></div>
+          <div class="actions">
+            <button class="btn primary" id="btn-save" type="button">Salvar orçamento</button>
+            <button class="btn" id="btn-img" type="button">Salvar imagem</button>
+            <button class="btn" id="btn-msg" type="button">Mensagem p/ cliente</button>
+            <button class="btn ghost" id="btn-new" type="button">Nova peça</button>
+          </div>
+          <div class="msgbox" id="msgbox" hidden>
+            <textarea id="msgtext" readonly aria-label="Mensagem para o cliente"></textarea>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn sm" id="btn-copymsg" type="button">Copiar texto</button><span class="note" id="msgnote"></span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="card">
+        <h2>Custo da peça</h2>
+        <p class="sub">De onde vem o custo final de uma unidade.</p>
+        <div class="tbl-wrap" id="t-cost"></div>
+      </div>
+      <div class="card">
+        <h2>Preço por canal de venda</h2>
+        <p class="sub">Quanto sobra em cada canal depois de comissão, taxa fixa e imposto.</p>
+        <div class="tbl-wrap" id="t-chan"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>Preço por quantidade</h2>
+      <p class="sub">Preço, lucro e prazo para cada faixa. A linha marcada é a faixa aplicada à quantidade desta peça.</p>
+      <div class="tbl-wrap" id="t-tier"></div>
+    </div>
+    <div class="card" id="c-sens" style="margin-top:16px" hidden>
+      <h2>Margem × preço</h2>
+      <p class="sub">No canal escolhido. A linha marcada é a margem que você definiu.</p>
+      <div class="tbl-wrap" id="t-sens"></div>
+    </div>
+  </section>
+
+  <!-- ============ BIBLIOTECA ============ -->
+  <section id="panel-biblioteca" class="panel" hidden>
+    <div class="stack" id="lib"></div>
+  </section>
+
+  <!-- ============ ORÇAMENTOS ============ -->
+  <section id="panel-orcamentos" class="panel" hidden>
+    <div class="stack" id="quotes"></div>
+  </section>
+</main>
+
+<div class="dock" id="dock">
+  <div><div class="dl">Preço sugerido por peça</div><div class="dp" id="d-price">R$ 0,00</div></div>
+  <a class="btn" href="#resumo" id="d-link">Ver detalhes</a>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- utilidades ---------- */
+var BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+var NUM1=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+function money(v){return isFinite(v)?BRL.format(v):'—';}
+function priceHtml(v){return isFinite(v)?'<span class="cur">R$</span>'+esc(BRL.format(v).replace(/^R\$\s?/,'')):'—';}
+function pct(v){return isFinite(v)?NUM1.format(v*100)+'%':'—';}
+function uid(){return Math.random().toString(36).slice(2,9);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(v){
+  if(typeof v==='number')return isFinite(v)?v:0;
+  var s=String(v==null?'':v).trim().replace(/\s/g,'').replace(/^R\$/,'');
+  if(!s)return 0;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  var n=parseFloat(s);return isFinite(n)?n:0;
+}
+function fmtIn(n){return (n===0||n)?String(Math.round(n*10000)/10000).replace('.',','):'';}
+function parseTime(str){
+  var s=String(str||'').toLowerCase().trim().replace(/,/g,'.');
+  if(!s)return 0;
+  var m=s.match(/^(\d+):(\d{1,2})(?::\d{1,2})?$/);
+  if(m)return (+m[1])*60+(+m[2]);
+  var hm=s.match(/^(\d+)\s*h\s*(\d{1,2})$/);
+  if(hm)return (+hm[1])*60+(+hm[2]);
+  var re=/(\d+(?:\.\d+)?)\s*(dias?|d|horas?|hrs?|h|minutos?|mins?|min|m)(?![a-z])/g,r,total=0,found=false;
+  while((r=re.exec(s))){found=true;var v=parseFloat(r[1]),u=r[2].charAt(0);total+=u==='d'?v*1440:(u==='h'?v*60:v);}
+  if(found)return total;
+  var n=parseFloat(s);return isFinite(n)?n*60:0;
+}
+function fmtTime(min){
+  if(!(min>0))return '0 min';
+  var h=Math.floor(min/60),m=Math.round(min%60);
+  if(m===60){h++;m=0;}
+  return ((h?h+' h ':'')+(m||!h?m+' min':'')).trim();
+}
+function $(id){return document.getElementById(id);}
+
+/* ---------- dados ---------- */
+function defLib(){return{
+  filaments:[
+    {id:'f1',name:'PLA',price:94.9,spool:1000},
+    {id:'f2',name:'PETG',price:94.9,spool:1000},
+    {id:'f3',name:'ABS',price:85,spool:1000},
+    {id:'f4',name:'NYLON',price:400,spool:1000},
+    {id:'f5',name:'TPU',price:220,spool:1000}],
+  /* Preços e premissas da sua planilha: 250 W de consumo, vida útil de 3 anos × 2.000 h/ano = 6.000 h */
+  printers:[
+    {id:'p1',name:'A1',price:3284,life:6000,watts:250,maint:0},
+    {id:'p2',name:'A1 COMBO',price:5039,life:6000,watts:250,maint:0},
+    {id:'p3',name:'A1 MINI',price:2159,life:6000,watts:250,maint:0},
+    {id:'p4',name:'A1 MINI COMBO',price:3824,life:6000,watts:250,maint:0},
+    {id:'p5',name:'P1S',price:5800,life:6000,watts:250,maint:0},
+    {id:'p6',name:'P1S COMBO',price:8774,life:6000,watts:250,maint:0},
+    {id:'p7',name:'X1C',price:12554,life:6000,watts:250,maint:0},
+    {id:'p8',name:'X1C COMBO',price:14624,life:6000,watts:250,maint:0},
+    {id:'p9',name:'H2D',price:16100,life:6000,watts:250,maint:0},
+    {id:'p10',name:'H2D COMBO',price:24299,life:6000,watts:250,maint:0}],
+  channels:[
+    {id:'c1',name:'Venda direta (WhatsApp, Instagram)',comm:0,fee:0},
+    {id:'c2',name:'Shopee',comm:20,fee:4},
+    {id:'c3',name:'Mercado Livre',comm:14,fee:6.5},
+    {id:'c4',name:'Elo7',comm:18,fee:0}],
+  /* markup sobre o custo final por faixa de quantidade, como na planilha */
+  tiers:[
+    {id:'t1',q:1,m:300},{id:'t2',q:5,m:250},{id:'t3',q:10,m:200},{id:'t4',q:25,m:150},{id:'t5',q:50,m:120},
+    {id:'t6',q:100,m:100},{id:'t7',q:500,m:80},{id:'t8',q:1000,m:70},{id:'t9',q:2500,m:60}],
+  settings:{company:'Holanda Lab',tariff:0.40,rate:25,fail:0,waste:0,tax:20,taxBase:'cost',margin:40,round:'none',laborPct:20,mode:'markup',hday:24,setupH:12}
+};}
+function newS(lib){
+  var st=lib.settings,p=lib.printers[0]||{price:0,life:6000,watts:250,maint:0},f=lib.filaments[0];
+  return{
+    name:'Exemplo da planilha',client:'',qty:1,note:'',
+    channelId:(lib.channels[0]||{}).id||'',printerId:p.id||'',
+    timeStr:'48',
+    lines:[{id:uid(),filId:f?f.id:'',name:f?f.name:'Filamento',price:f?f.price:100,grams:2000}],
+    waste:st.waste,watts:p.watts,tariff:st.tariff,pPrice:p.price,pLife:p.life,pMaint:p.maint,
+    nPrinters:1,hday:st.hday,setupH:st.setupH,
+    fail:st.fail,laborOn:'sim',laborMode:'pct',laborPct:st.laborPct,modelMin:0,postMin:10,rate:st.rate,pack:0,other:0,ship:0,
+    mode:st.mode,margin:st.margin,tax:st.tax,taxBase:st.taxBase,disc:0,round:st.round,testPrice:0
+  };
+}
+var KEY='precificador3d.v1';
+var LIB=defLib(),S=newS(LIB),QUOTES=[],CUR=null,saveT=null;
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(!raw)return;
+    var d=JSON.parse(raw);
+    if(d&&d.lib&&d.lib.filaments&&d.lib.printers&&d.lib.channels&&d.lib.settings){
+      LIB=d.lib;var dl=defLib();
+      if(!LIB.tiers||(LIB.tiers[0]&&LIB.tiers[0].m===undefined))LIB.tiers=dl.tiers;
+      LIB.settings=Object.assign({},dl.settings,LIB.settings);
+      if(LIB.settings.company==='STEPHAN COMERCIO VAREJISTA LTDA')LIB.settings.company='Holanda Lab';
+    }
+    if(d&&d.S&&d.S.lines)S=Object.assign(newS(LIB),d.S);
+    if(d&&Array.isArray(d.quotes))QUOTES=d.quotes;
+    CUR=d&&d.cur||null;
+  }catch(e){}
+}
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(function(){
+    try{localStorage.setItem(KEY,JSON.stringify({lib:LIB,S:S,quotes:QUOTES,cur:CUR}));}catch(e){}
+  },250);
+}
+
+/* ---------- cálculo ---------- */
+function round(P,mode){
+  if(!isFinite(P))return P;
+  if(mode==='90'){var c=Math.floor(P)+0.9;return c<P-1e-9?c+1:c;}
+  if(mode==='int')return Math.ceil(P-1e-9);
+  if(mode==='5')return Math.ceil(P/5-1e-9)*5;
+  return P;
+}
+function priceFor(cost,c,f,t,m){var den=1-c-t-m;return den>0.02?(cost+f)/den:NaN;}
+function tiersSorted(lib){return (lib.tiers||[]).slice().sort(function(a,b){return num(a.q)-num(b.q);});}
+function tierFor(q,lib){var ts=tiersSorted(lib),pick=ts[0];ts.forEach(function(t){if(num(t.q)<=q)pick=t;});return pick||{q:1,m:0};}
+function leadDays(s,q,h){
+  var n=Math.max(1,Math.round(num(s.nPrinters))||1),hd=Math.max(1,num(s.hday)||24);
+  return Math.ceil(((h*q+num(s.setupH))/Math.min(n,q))/hd-1e-9);
+}
+function compute(s,lib,qo){
+  var q=qo||Math.max(1,Math.round(num(s.qty))||1);
+  var min=parseTime(s.timeStr),h=min/60;
+  var fil=0,grams=0,i;
+  for(i=0;i<s.lines.length;i++){
+    var l=s.lines[i],f=l.filId?lib.filaments.filter(function(x){return x.id===l.filId;})[0]:null;
+    var pr=f?num(f.price):num(l.price),g=num(l.grams);
+    grams+=g;fil+=g*pr/1000;
+  }
+  fil*=1+num(s.waste)/100;
+  var en=num(s.watts)/1000*h*num(s.tariff);
+  var mach=h*(num(s.pPrice)/Math.max(1,num(s.pLife))+num(s.pMaint));
+  var base=fil+en+mach;
+  var fail=base*num(s.fail)/100;
+  var rate=num(s.rate),base2=fil+en+mach,lab=0;
+  if(s.laborOn!=='nao'){
+    lab=s.laborMode==='time'?(num(s.modelMin)/60*rate)/q+num(s.postMin)/60*rate:base2*num(s.laborPct)/100;
+  }
+  var ext=num(s.pack)+num(s.other)+num(s.ship);
+  var cost=fil+en+mach+fail+lab+ext;
+  var ch=lib.channels.filter(function(x){return x.id===s.channelId;})[0]||lib.channels[0]||{comm:0,fee:0,name:''};
+  var c=num(ch.comm)/100,fee=num(ch.fee),t=num(s.tax)/100,m=num(s.margin)/100,d=num(s.disc)/100;
+  var byCost=s.taxBase!=='price',tFix=byCost?t*cost:0,tPct=byCost?0:t;
+  var mode=s.mode==='margin'?'margin':'markup',tier=tierFor(q,lib),mk=num(tier.m)/100;
+  var P0=mode==='markup'?cost*(1+mk):priceFor(cost+tFix,c,fee,tPct,m),P=round(P0,s.round);
+  var out={q:q,min:min,h:h,base:base2,grams:grams,cost:cost,ch:ch,c:c,fee:fee,t:t,m:m,d:d,mode:mode,tier:tier,tFix:tFix,tPct:tPct,
+    parts:{fil:fil,en:en,mach:mach,fail:fail,lab:lab,ext:ext},ok:isFinite(P),days:leadDays(s,q,h)};
+  if(!out.ok)return out;
+  out.P=P;
+  out.fees=P*c+fee;
+  out.tax=tFix+tPct*P;
+  out.gross=P-cost;
+  out.profit=P-cost-out.fees-out.tax;
+  out.margin=P>0?out.profit/P:0;
+  out.markup=cost>0?P/cost-1:0;
+  out.minPrice=(cost+tFix+fee)/Math.max(0.02,1-c-tPct);
+  out.listPrice=d>0&&d<0.95?round(P/(1-d),s.round):null;
+  out.perHour=h>0?out.profit/h:NaN;
+  out.lotTotal=P*q;out.lotProfit=out.profit*q;
+  var tp=num(s.testPrice);
+  if(tp>0){out.test={price:tp,profit:tp-cost-tp*c-fee-tFix-tPct*tp};out.test.margin=out.test.profit/tp;}
+  return out;
+}
+function profitAt(R,P){return P-R.cost-P*R.c-R.fee-R.tFix-R.tPct*P;}
+function channelRows(s,lib,R){
+  return lib.channels.map(function(ch){
+    var c=num(ch.comm)/100,fee=num(ch.fee);
+    var P=R.mode==='markup'?R.P:round(priceFor(R.cost+R.tFix,c,fee,R.tPct,R.m),s.round);
+    return{ch:ch,P:P,profit:isFinite(P)?P-R.cost-P*c-fee-R.tFix-R.tPct*P:NaN};
+  });
+}
+function sensRows(s,R){
+  return [0.2,0.3,0.4,0.5,0.6].map(function(m){
+    var P=round(priceFor(R.cost+R.tFix,R.c,R.fee,R.tPct,m),s.round);
+    return{m:m,P:P,profit:isFinite(P)?profitAt(R,P):NaN};
+  });
+}
+function tierRows(s,lib){
+  return tiersSorted(lib).map(function(t){
+    var q=Math.max(1,Math.round(num(t.q))||1),R=compute(s,lib,q);
+    return{q:q,m:t.m,R:R,P:R.P,total:R.ok?R.P*q:NaN,gross:R.ok?R.gross:NaN,profit:R.ok?R.profit:NaN,lot:R.ok?R.profit*q:NaN,days:R.days,margin:R.ok?R.margin:NaN};
+  });
+}
+
+/* ---------- formulário ---------- */
+function F(label,key,o){
+  o=o||{};
+  var v=o.t==='n'?fmtIn(S[key]):S[key];
+  return '<label class="f '+(o.cls||'')+'"><span class="lb">'+label+'</span><span class="inp">'+
+    (o.pre?'<i>'+o.pre+'</i>':'')+
+    '<input id="in-'+key+'" data-k="'+key+'"'+(o.t==='n'?' data-t="n" inputmode="decimal"':' class="txt"')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+' value="'+esc(v)+'" autocomplete="off">'+
+    (o.suf?'<i>'+o.suf+'</i>':'')+'</span>'+(o.hint?'<small'+(o.hid?' id="'+o.hid+'"':'')+'>'+o.hint+'</small>':'')+'</label>';
+}
+function SEL(label,key,opts,cur){
+  return '<label class="f"><span class="lb">'+label+'</span><span class="inp"><select id="in-'+key+'" data-k="'+key+'">'+
+    opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(cur)?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+
+    '</select></span></label>';
+}
+function linesHtml(){
+  var opts=LIB.filaments.map(function(f){return [f.id,f.name+' · '+money(num(f.price))+'/kg'];}).concat([['','Outro (manual)']]);
+  return S.lines.map(function(l){
+    var manual=!l.filId||!LIB.filaments.some(function(f){return f.id===l.filId;});
+    var sel='<label class="f"><span class="lb">Filamento</span><span class="inp"><select data-line="'+l.id+'" data-key="filId" aria-label="Filamento">'+
+      opts.map(function(o){return '<option value="'+esc(o[0])+'"'+((manual?'':l.filId)===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></span></label>';
+    var grams='<label class="f"><span class="lb">Gramas usadas</span><span class="inp"><input data-line="'+l.id+'" data-key="grams" data-t="n" inputmode="decimal" value="'+esc(fmtIn(l.grams))+'" aria-label="Gramas usadas"><i>g</i></span></label>';
+    var del='<button class="btn ghost iconbtn" type="button" data-rmline="'+l.id+'" aria-label="Remover filamento" title="Remover">✕</button>';
+    if(manual){
+      return '<div class="rowline manual">'+sel+
+        '<label class="f"><span class="lb">Preço do kg</span><span class="inp"><i>R$</i><input data-line="'+l.id+'" data-key="price" data-t="n" inputmode="decimal" value="'+esc(fmtIn(l.price))+'" aria-label="Preço do kg"></span></label>'+grams+del+'</div>';
+    }
+    return '<div class="rowline">'+sel+grams+del+'</div>';
+  }).join('');
+}
+function renderLines(){var el=$('lines');if(el)el.innerHTML=linesHtml();}
+function renderForm(){
+  var chOpts=LIB.channels.map(function(c){return [c.id,c.name];});
+  var prOpts=LIB.printers.map(function(p){return [p.id,p.name];});
+  $('form').innerHTML=
+  '<div class="card"><h2>Peça</h2><p class="sub">Dados do que você vai vender.</p><div class="grid g2">'+
+    F('Nome da peça','name',{cls:'big'})+F('Cliente (opcional)','client',{})+
+  '</div><div class="grid" style="margin-top:12px">'+
+    F('Quantidade','qty',{t:'n'})+
+    SEL('Canal de venda','channelId',chOpts,S.channelId)+
+  '</div></div>'+
+
+  '<div class="card"><h2>Impressão e filamento</h2><p class="sub">Copie o tempo e as gramas da fatiadora, por peça.</p>'+
+  '<div class="grid g2" style="margin-bottom:14px">'+
+    F('Tempo de impressão','timeStr',{hint:'Aceita 1d 4h 30m, 28:30, 90min. Lido como: <b id="timehint"></b>'})+
+    F('Desperdício e purga','waste',{t:'n',suf:'%',hint:'Suporte, skirt, troca de cor. Some ao filamento.'})+
+  '</div><div id="lines">'+linesHtml()+'</div>'+
+  '<button class="btn sm" type="button" id="btn-addline">+ Adicionar filamento</button></div>'+
+
+  '<div class="card"><h2>Energia e máquina</h2><p class="sub">Escolha a impressora para preencher. Pode ajustar só para esta peça.</p>'+
+  '<div class="grid g2" style="margin-bottom:12px">'+SEL('Impressora','printerId',prOpts,S.printerId)+
+    F('Tarifa de energia','tariff',{t:'n',pre:'R$',suf:'/kWh',hint:'Veja na sua conta de luz, com impostos.'})+'</div>'+
+  '<div class="grid">'+
+    F('Potência média','watts',{t:'n',suf:'W',hint:'Média durante a impressão, não o pico.'})+
+    F('Preço da impressora','pPrice',{t:'n',pre:'R$'})+
+    F('Vida útil','pLife',{t:'n',suf:'h',hint:'3 anos × 2.000 h = 6.000 h.'})+
+    F('Manutenção','pMaint',{t:'n',pre:'R$',suf:'/h',hint:'Bico, correia, mesa.'})+
+    F('Reserva para falhas','fail',{t:'n',suf:'%',hint:'Peças que dão errado.'})+
+  '</div><div class="grid" style="margin-top:12px">'+
+    F('Impressoras em paralelo','nPrinters',{t:'n',hint:'Divide o prazo do lote.'})+
+    F('Horas de máquina por dia','hday',{t:'n',suf:'h',hint:'24 se roda direto.'})+
+    F('Preparo e acabamento do lote','setupH',{t:'n',suf:'h',hint:'Entra no prazo de entrega.'})+
+  '</div></div>'+
+
+  '<div class="card"><h2>Mão de obra e extras</h2><p class="sub">Escolha como cobrar o seu trabalho.</p><div class="grid">'+
+    SEL('Requer mão de obra?','laborOn',[['sim','Sim'],['nao','Não']],S.laborOn)+
+    (S.laborOn!=='nao'?SEL('Como cobrar','laborMode',[['pct','% sobre o custo base'],['time','Por tempo trabalhado']],S.laborMode):'')+
+    (S.laborOn!=='nao'&&S.laborMode!=='time'?F('Acréscimo','laborPct',{t:'n',suf:'%',hint:'Sobre material, energia e máquina.'}):'')+
+    (S.laborOn!=='nao'&&S.laborMode==='time'?F('Modelagem e fatiamento','modelMin',{t:'n',suf:'min',hint:'Uma vez só, dividido pela quantidade.'})+
+      F('Acabamento por peça','postMin',{t:'n',suf:'min',hint:'Suporte, lixa, pintura.'})+
+      F('Valor da sua hora','rate',{t:'n',pre:'R$',suf:'/h'}):'')+
+  '</div><div class="grid" style="margin-top:12px">'+
+    F('Embalagem','pack',{t:'n',pre:'R$'})+
+    F('Outros insumos','other',{t:'n',pre:'R$',hint:'Ímã, parafuso, tinta, cola.'})+
+    F('Frete pago por você','ship',{t:'n',pre:'R$'})+
+  '</div></div>'+
+
+  '<div class="card"><h2>Preço de venda</h2><p class="sub">'+(S.mode==='margin'?'Margem é o lucro líquido dividido pelo preço, depois de taxas e imposto.':'Preço = custo final × (1 + markup). O markup vem da faixa de quantidade, na aba Biblioteca.')+'</p><div class="grid">'+
+    SEL('Como calcular o preço','mode',[['markup','Markup por quantidade'],['margin','Margem sobre o preço']],S.mode)+
+    (S.mode==='margin'?F('Margem desejada','margin',{t:'n',suf:'%'}):'')+
+    F('Imposto','tax',{t:'n',suf:'%'})+
+    SEL('Imposto calculado sobre','taxBase',[['cost','Custo final'],['price','Preço de venda']],S.taxBase)+
+    F('Desconto promocional','disc',{t:'n',suf:'%',hint:'Calcula o preço de tabela.'})+
+    SEL('Arredondar preço','round',[['none','Sem arredondar'],['90','Terminar em ,90'],['int','Próximo real'],['5','Múltiplo de R$ 5']],S.round)+
+    F('Testar outro preço','testPrice',{t:'n',pre:'R$',hint:'Ex.: preço do concorrente.'})+
+  '</div></div>';
+  updTimeHint();
+}
+function updTimeHint(){var e=$('timehint');if(e){var m=parseTime(S.timeStr);e.textContent=m>0?fmtTime(m):'tempo não reconhecido';}}
+
+/* ---------- resumo ---------- */
+var SEGS=[['fil','Filamento'],['en','Energia'],['mach','Desgaste da máquina'],['fail','Reserva para falhas'],['lab','Mão de obra'],['ext','Embalagem e extras'],['fees','Taxas e impostos'],['profit','Lucro líquido']];
+function renderSummary(){
+  var R=compute(S,LIB),warn=[];
+  if(R.min<=0)warn.push('Informe o tempo de impressão.');
+  if(R.grams<=0)warn.push('Informe as gramas de filamento.');
+  if(!R.ok){
+    $('s-price').textContent='—';$('d-price').textContent='—';
+    $('s-sub').innerHTML='';$('s-bar').innerHTML='';$('s-legend').innerHTML='';$('s-stats').innerHTML='';
+    $('s-warn').textContent='Margem, comissão e imposto somam 100% ou mais. Reduza um deles para calcular o preço.';
+    $('t-cost').innerHTML='';$('t-chan').innerHTML='';$('t-sens').innerHTML='';$('t-tier').innerHTML='';return;
+  }
+  $('c-sens').hidden=R.mode!=='margin';
+  $('s-k').textContent=R.q>1?'Preço sugerido por peça ('+R.q+' un.)':'Preço sugerido por peça';
+  $('s-price').innerHTML=priceHtml(R.P);$('d-price').textContent=money(R.P);
+  var pc=R.profit>=0?'good':'bad';
+  $('s-sub').innerHTML='<span>Lucro líquido <b class="'+pc+'">'+money(R.profit)+'</b></span><span>Margem real <b class="'+pc+'">'+pct(R.margin)+'</b></span>'+
+    (R.listPrice?'<span>Tabela com '+NUM1.format(R.d*100)+'% off <b>'+money(R.listPrice)+'</b></span>':'');
+  if(R.profit<0)warn.push('Esse preço dá prejuízo depois de taxas e imposto. Aumente o preço ou reduza custos.');
+  $('s-warn').textContent=warn.join(' ');
+  var vals={fil:R.parts.fil,en:R.parts.en,mach:R.parts.mach,fail:R.parts.fail,lab:R.parts.lab,ext:R.parts.ext,fees:R.fees+R.tax,profit:Math.max(0,R.profit)};
+  var bar='',leg='';
+  SEGS.forEach(function(sg){
+    var v=vals[sg[0]],w=R.P>0?v/R.P*100:0,shown=sg[0]==='profit'?R.profit:v;
+    if(v>0.0001)bar+='<div class="seg" style="flex:0 0 '+w.toFixed(3)+'%;background:var(--c-'+sg[0]+')" title="'+esc(sg[1])+': '+money(v)+'"></div>';
+    leg+='<li><span class="sw" style="background:var(--c-'+sg[0]+')"></span><span>'+sg[1]+'</span><span class="v">'+money(shown)+'</span><span class="p">'+pct(R.P>0?shown/R.P:0)+'</span></li>';
+  });
+  leg+='<li class="total"><span></span><span>Preço de venda</span><span class="v">'+money(R.P)+'</span><span class="p">100%</span></li>';
+  $('s-bar').innerHTML=bar;$('s-legend').innerHTML=leg;
+  function stat(k,v,cls){return '<div class="stat"><div class="k">'+k+'</div><div class="v '+(cls||'')+'">'+v+'</div></div>';}
+  var st=stat('Custo final',money(R.cost))+
+    stat('Preço mínimo (lucro zero)',money(R.minPrice))+
+    stat('Lucro bruto (preço − custo)',money(R.gross))+
+    stat(R.mode==='markup'?'Markup da faixa de '+R.tier.q+' un.':'Markup resultante',pct(R.markup))+
+    stat('Lucro por hora de máquina',isFinite(R.perHour)?money(R.perHour):'—',R.perHour>=0?'':'bad')+
+    stat('Prazo de produção',R.days+(R.days===1?' dia':' dias'));
+  if(R.q>1)st+=stat('Total do lote ('+R.q+' un.)',money(R.lotTotal))+stat('Lucro do lote',money(R.lotProfit),R.lotProfit>=0?'good':'bad');
+  if(R.test)st+=stat('Lucro a '+money(R.test.price),money(R.test.profit),R.test.profit>=0?'good':'bad')+stat('Margem a '+money(R.test.price),pct(R.test.margin),R.test.margin>=0?'good':'bad');
+  $('s-stats').innerHTML=st;
+
+  function crow(k,v,strong,sub){return '<tr><td'+(sub?' style="padding-left:22px;color:var(--muted)"':'')+'>'+(strong?'<b>'+k+'</b>':k)+'</td><td class="n">'+(strong?'<b>'+money(v)+'</b>':money(v))+'</td></tr>';}
+  var ct='<table class="t" style="min-width:0"><tbody>'+
+    crow('Custo do material',R.parts.fil)+crow('Custo da energia',R.parts.en)+crow('Custo hora máquina',R.parts.mach)+
+    crow('Custo total base',R.base,true)+
+    (S.laborOn!=='nao'?crow('Mão de obra'+(S.laborMode==='time'?'':' ('+NUM1.format(num(S.laborPct))+'%)'),R.parts.lab):'')+
+    (R.parts.fail>0?crow('Reserva para falhas',R.parts.fail):'')+
+    (R.parts.ext>0?crow('Embalagem e extras',R.parts.ext):'')+
+    crow('Custo final',R.cost,true)+
+    (R.tFix>0?crow('Imposto sobre o custo ('+NUM1.format(num(S.tax))+'%)',R.tFix,false,true):'')+
+    '</tbody></table>';
+  $('t-cost').innerHTML=ct;
+
+  var rows=channelRows(S,LIB,R),th='<table class="t"><thead><tr><th>Canal</th><th class="n">Comissão</th><th class="n">Taxa fixa</th><th class="n">Preço</th><th class="n">Lucro líquido</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    th+='<tr'+(r.ch.id===R.ch.id?' class="sel"':'')+'><td>'+esc(r.ch.name)+'</td><td class="n">'+NUM1.format(num(r.ch.comm))+'%</td><td class="n">'+money(num(r.ch.fee))+'</td><td class="n"><b>'+money(r.P)+'</b></td><td class="n '+(r.profit<0?'bad':'')+'">'+money(r.profit)+'</td></tr>';
+  });
+  $('t-chan').innerHTML=th+'</tbody></table>';
+
+  var tr=tierRows(S,LIB),tt='<table class="t"><thead><tr><th class="n">Quantidade</th><th class="n">'+(R.mode==='markup'?'Markup':'Margem')+'</th><th class="n">Preço unitário</th><th class="n">Preço total</th><th class="n">Lucro unitário</th><th class="n">Lucro total</th><th class="n">Prazo</th></tr></thead><tbody>';
+  tr.forEach(function(r){
+    var hit=R.mode==='markup'&&r.R.tier&&r.R.tier.id===R.tier.id;
+    tt+='<tr'+(hit?' class="sel"':'')+'><td class="n">'+r.q+'</td><td class="n">'+(R.mode==='markup'?NUM1.format(num(r.m))+'%':pct(R.m))+'</td><td class="n"><b>'+money(r.P)+'</b></td><td class="n">'+money(r.total)+'</td><td class="n '+(r.profit<0?'bad':'')+'">'+money(r.profit)+'</td><td class="n '+(r.lot<0?'bad':'')+'">'+money(r.lot)+'</td><td class="n">'+r.days+(r.days===1?' dia':' dias')+'</td></tr>';
+  });
+  $('t-tier').innerHTML=tt+'</tbody></table>';
+
+  var sr=sensRows(S,R),ts='<table class="t"><thead><tr><th>Margem</th><th class="n">Preço</th><th class="n">Lucro por peça</th><th class="n">Lucro por hora</th></tr></thead><tbody>';
+  var near=[0.2,0.3,0.4,0.5,0.6].some(function(x){return Math.abs(R.m-x)<1e-9;});
+  if(!near){sr.push({m:R.m,P:R.P,profit:R.profit});sr.sort(function(a,b){return a.m-b.m;});}
+  sr.forEach(function(r){
+    ts+='<tr'+(Math.abs(r.m-R.m)<1e-9?' class="sel"':'')+'><td>'+pct(r.m)+'</td><td class="n"><b>'+money(r.P)+'</b></td><td class="n">'+money(r.profit)+'</td><td class="n">'+(R.h>0&&isFinite(r.profit)?money(r.profit/R.h):'—')+'</td></tr>';
+  });
+  $('t-sens').innerHTML=ts+'</tbody></table>';
+}
+function recalc(){renderSummary();save();}
+
+/* ---------- mensagem p/ cliente ---------- */
+function clientText(){
+  var R=compute(S,LIB);if(!R.ok)return '';
+  var co=LIB.settings.company;
+  var t=(co?co+'\n':'')+'Orçamento: '+(S.name||'Peça impressa em 3D')+'\n';
+  if(S.client)t+='Cliente: '+S.client+'\n';
+  t+='\nQuantidade | Valor unitário | Prazo\n';
+  tierRows(S,LIB).forEach(function(r){
+    t+=r.q+' un | '+money(r.P)+' | '+r.days+(r.days===1?' dia':' dias')+'\n';
+  });
+  return t.trim();
+}
+
+/* ---------- biblioteca ---------- */
+function tbl(kind,cols,rows){
+  var h='<div class="tbl-wrap"><table class="t"><thead><tr>'+cols.map(function(c){return '<th class="'+(c.n||c.calc?'n':'')+'">'+c.l+'</th>';}).join('')+'<th></th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    h+='<tr>'+cols.map(function(c){
+      if(c.calc)return '<td class="n">'+c.calc(r)+'</td>';
+      return '<td><input '+(c.n?'class="num" data-t="n" inputmode="decimal"':'')+' data-lib="'+kind+'" data-id="'+r.id+'" data-key="'+c.k+'" value="'+esc(c.n?fmtIn(r[c.k]):r[c.k])+'" aria-label="'+esc(c.l)+'"></td>';
+    }).join('')+'<td><button class="btn ghost sm" type="button" data-del="'+kind+':'+r.id+'" aria-label="Remover">✕</button></td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+function renderLib(){
+  var st=LIB.settings;
+  function SF(label,key,o){return '<label class="f"><span class="lb">'+label+'</span><span class="inp">'+(o.pre?'<i>'+o.pre+'</i>':'')+'<input data-set="'+key+'"'+(o.txt?' class="txt"':' data-t="n" inputmode="decimal"')+' value="'+esc(o.txt?st[key]:fmtIn(st[key]))+'">'+(o.suf?'<i>'+o.suf+'</i>':'')+'</span></label>';}
+  function SS(label,key,opts){return '<label class="f"><span class="lb">'+label+'</span><span class="inp"><select data-set="'+key+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(st[key])===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></span></label>';}
+  LIB.tiers.sort(function(a,b){return num(a.q)-num(b.q);});
+  $('lib').innerHTML=
+  '<div class="card"><h2>Filamentos</h2><p class="sub">Preço do kg de cada material. Os valores vieram da sua planilha, edite quando mudar.</p>'+
+    tbl('filaments',[{l:'Nome',k:'name'},{l:'Preço do kg (R$)',k:'price',n:1},{l:'Carretel (g)',k:'spool',n:1},
+      {l:'R$/g',calc:function(r){return money(num(r.price)/1000);}},{l:'50 g',calc:function(r){return money(num(r.price)/20);}},{l:'100 g',calc:function(r){return money(num(r.price)/10);}}],LIB.filaments)+
+    '<div style="margin-top:10px"><button class="btn sm" type="button" data-add="filaments">+ Filamento</button></div></div>'+
+  '<div class="card"><h2>Impressoras</h2><p class="sub">Custo por hora = preço ÷ vida útil + manutenção. A vida útil de 6.000 h vem de 3 anos × 2.000 h/ano. A potência é uma média estimada em 250 W; se tiver um medidor de tomada, use o consumo real.</p>'+
+    tbl('printers',[{l:'Nome',k:'name'},{l:'Preço (R$)',k:'price',n:1},{l:'Vida útil (h)',k:'life',n:1},{l:'Potência (W)',k:'watts',n:1},{l:'Manutenção (R$/h)',k:'maint',n:1},
+      {l:'Custo/h',calc:function(r){return money(num(r.price)/Math.max(1,num(r.life))+num(r.maint));}},
+      {l:'Dia de 8 h',calc:function(r){return money((num(r.price)/Math.max(1,num(r.life))+num(r.maint))*8);}},
+      {l:'Mês (22 dias)',calc:function(r){return money((num(r.price)/Math.max(1,num(r.life))+num(r.maint))*8*22);}}],LIB.printers)+
+    '<div style="margin-top:10px"><button class="btn sm" type="button" data-add="printers">+ Impressora</button></div></div>'+
+  '<div class="card"><h2>Markup por quantidade</h2><p class="sub">Preço = custo final × (1 + markup). Quanto maior o lote, menor o markup. Uma quantidade fora da lista usa a faixa menor mais próxima. Os valores vieram da sua planilha.</p>'+
+    tbl('tiers',[{l:'A partir de (un.)',k:'q',n:1},{l:'Markup sobre o custo (%)',k:'m',n:1}],LIB.tiers)+
+    '<div style="margin-top:10px"><button class="btn sm" type="button" data-add="tiers">+ Faixa</button></div></div>'+
+  '<div class="card"><h2>Canais de venda</h2><p class="sub">Taxas de exemplo. Confira o valor atual na plataforma, porque elas mudam.</p>'+
+    tbl('channels',[{l:'Canal',k:'name'},{l:'Comissão (%)',k:'comm',n:1},{l:'Taxa fixa (R$)',k:'fee',n:1}],LIB.channels)+
+    '<div style="margin-top:10px"><button class="btn sm" type="button" data-add="channels">+ Canal</button></div></div>'+
+  '<div class="card"><h2>Padrões da Holanda Lab</h2><p class="sub">Entram em toda peça nova. Não alteram a peça que você está calculando.</p><div class="grid">'+
+    SF('Nome da empresa (no orçamento)','company',{txt:1})+
+    SF('Tarifa de energia','tariff',{pre:'R$',suf:'/kWh'})+
+    SF('Acréscimo de mão de obra','laborPct',{suf:'%'})+
+    SF('Valor da sua hora','rate',{pre:'R$',suf:'/h'})+
+    SF('Reserva para falhas','fail',{suf:'%'})+SF('Desperdício e purga','waste',{suf:'%'})+
+    SF('Imposto','tax',{suf:'%'})+
+    SS('Imposto calculado sobre','taxBase',[['cost','Custo final'],['price','Preço de venda']])+
+    SS('Como calcular o preço','mode',[['markup','Markup por quantidade'],['margin','Margem sobre o preço']])+
+    SF('Margem desejada','margin',{suf:'%'})+
+    SF('Horas de máquina por dia','hday',{suf:'h'})+SF('Preparo e acabamento do lote','setupH',{suf:'h'})+
+  '</div></div>';
+}
+
+/* ---------- orçamentos ---------- */
+function fmtDate(iso){try{return new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'});}catch(e){return '';}}
+var armed=null;
+function renderQuotes(){
+  var tot=0,pro=0;
+  QUOTES.forEach(function(q){tot+=q.total||0;pro+=q.lotProfit||0;});
+  var h='<div class="card"><div class="sect-head"><div><h2>Orçamentos salvos</h2><p class="sub" style="margin:0">'+QUOTES.length+' salvo'+(QUOTES.length===1?'':'s')+' neste navegador.</p></div></div>';
+  if(!QUOTES.length){
+    h+='<div class="empty">Nenhum orçamento ainda. Calcule uma peça e clique em Salvar orçamento.</div>';
+  }else{
+    h+='<div class="tbl-wrap"><table class="t"><thead><tr><th>Data</th><th>Peça</th><th class="n">Qtd</th><th class="n">Preço un.</th><th class="n">Total</th><th class="n">Lucro</th><th></th></tr></thead><tbody>';
+    QUOTES.forEach(function(q){
+      h+='<tr'+(q.id===CUR?' class="sel"':'')+'><td>'+fmtDate(q.date)+'</td><td>'+esc(q.name||'Sem nome')+(q.client?'<br><span class="note">'+esc(q.client)+'</span>':'')+'</td><td class="n">'+q.qty+'</td><td class="n">'+money(q.price)+'</td><td class="n">'+money(q.total)+'</td><td class="n '+((q.lotProfit||0)>=0?'good':'bad')+'">'+money(q.lotProfit)+'</td>'+
+        '<td style="white-space:nowrap"><button class="btn sm" type="button" data-open="'+q.id+'">Abrir</button> <button class="btn sm ghost danger" type="button" data-delq="'+q.id+'">'+(armed===q.id?'Confirmar?':'Excluir')+'</button></td></tr>';
+    });
+    h+='<tr><td colspan="4"><b>Soma</b></td><td class="n"><b>'+money(tot)+'</b></td><td class="n"><b>'+money(pro)+'</b></td><td></td></tr></tbody></table></div>';
+  }
+  h+='</div><div class="card"><h2>Backup dos dados</h2><p class="sub">Seus dados ficam só neste navegador. Copie o backup de vez em quando e guarde onde quiser. Para restaurar, cole o texto abaixo.</p>'+
+    '<textarea class="bk" id="bk" aria-label="Backup em texto" placeholder="Cole aqui o backup para restaurar"></textarea>'+
+    '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><button class="btn sm" type="button" id="bk-copy">Gerar e copiar backup</button><button class="btn sm" type="button" id="bk-restore">Restaurar do texto</button><span class="note" id="bk-note"></span></div></div>';
+  $('quotes').innerHTML=h;
+}
+
+/* ---------- navegação ---------- */
+var TABS=['calculadora','biblioteca','orcamentos'];
+function show(){
+  var name=(location.hash||'').replace('#','');
+  if(name==='resumo'){return;}
+  if(TABS.indexOf(name)<0)name='calculadora';
+  TABS.forEach(function(t){$('panel-'+t).hidden=t!==name;});
+  Array.prototype.forEach.call(document.querySelectorAll('nav.tabs a'),function(a){
+    if(a.dataset.tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  $('dock').style.display=name==='calculadora'?'':'none';
+  if(name==='calculadora'){renderForm();renderSummary();}
+  if(name==='biblioteca')renderLib();
+  if(name==='orcamentos')renderQuotes();
+}
+window.addEventListener('hashchange',show);
+
+/* ---------- eventos ---------- */
+function setVal(key){var e=$('in-'+key);if(e)e.value=fmtIn(S[key]);}
+document.addEventListener('input',function(e){
+  var el=e.target;if(!el||!el.dataset)return;
+  var d=el.dataset,v=d.t==='n'?num(el.value):el.value;
+  if(d.k!==undefined){
+    S[d.k]=v;
+    if(d.k==='printerId'){
+      var p=LIB.printers.filter(function(x){return x.id===v;})[0];
+      if(p){S.watts=num(p.watts);S.pPrice=num(p.price);S.pLife=num(p.life);S.pMaint=num(p.maint);['watts','pPrice','pLife','pMaint'].forEach(setVal);}
+    }
+    if(d.k==='timeStr')updTimeHint();
+    if(['mode','laborOn','laborMode'].indexOf(d.k)>=0)renderForm();
+    recalc();
+  }else if(d.line){
+    var l=S.lines.filter(function(x){return x.id===d.line;})[0];if(!l)return;
+    if(d.key==='filId'){
+      l.filId=v;var f=LIB.filaments.filter(function(x){return x.id===v;})[0];
+      if(f){l.name=f.name;l.price=num(f.price);}
+      renderLines();
+    }else l[d.key]=v;
+    recalc();
+  }else if(d.lib){
+    var it=LIB[d.lib].filter(function(x){return x.id===d.id;})[0];
+    if(it){it[d.key]=v;recalc();}
+  }else if(d.set){
+    LIB.settings[d.set]=v;save();
+  }
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button,a'):null;if(!b)return;
+  var d=b.dataset;
+  if(b.id==='btn-addline'){var f=LIB.filaments[0];S.lines.push({id:uid(),filId:f?f.id:'',name:f?f.name:'Filamento',price:f?num(f.price):100,grams:0});renderLines();recalc();return;}
+  if(d.rmline){if(S.lines.length>1){S.lines=S.lines.filter(function(x){return x.id!==d.rmline;});renderLines();recalc();}return;}
+  if(d.add){
+    var k=d.add,id=uid();
+    if(k==='filaments')LIB.filaments.push({id:id,name:'Novo filamento',price:100,spool:1000});
+    if(k==='printers')LIB.printers.push({id:id,name:'Nova impressora',price:3000,life:6000,watts:250,maint:0});
+    if(k==='channels')LIB.channels.push({id:id,name:'Novo canal',comm:0,fee:0});
+    if(k==='tiers'){var mx=LIB.tiers.reduce(function(a,t){return Math.max(a,num(t.q));},0);LIB.tiers.push({id:id,q:mx*2||1,m:50});}
+    renderLib();save();return;
+  }
+  if(d.del){
+    var parts=d.del.split(':'),kind=parts[0],did=parts[1];
+    if(LIB[kind].length<=1)return;
+    LIB[kind]=LIB[kind].filter(function(x){return x.id!==did;});
+    if(kind==='channels'&&S.channelId===did)S.channelId=LIB.channels[0].id;
+    if(kind==='printers'&&S.printerId===did)S.printerId=LIB.printers[0].id;
+    renderLib();save();return;
+  }
+  if(b.id==='btn-img'){saveImage();return;}
+  if(b.id==='btn-save'){saveQuote();return;}
+  if(b.id==='btn-new'){S=newS(LIB);CUR=null;$('msgbox').hidden=true;renderForm();renderSummary();save();return;}
+  if(b.id==='btn-msg'){
+    var t=clientText();$('msgtext').value=t;$('msgbox').hidden=false;$('msgnote').textContent='';return;
+  }
+  if(b.id==='btn-copymsg'){copyText($('msgtext').value,$('msgtext'),$('msgnote'));return;}
+  if(d.open){
+    var q=QUOTES.filter(function(x){return x.id===d.open;})[0];
+    if(q){S=JSON.parse(JSON.stringify(q.S));CUR=q.id;save();location.hash='#calculadora';show();}
+    return;
+  }
+  if(d.delq){
+    if(armed===d.delq){QUOTES=QUOTES.filter(function(x){return x.id!==d.delq;});if(CUR===d.delq)CUR=null;armed=null;save();}
+    else armed=d.delq;
+    renderQuotes();return;
+  }
+  if(b.id==='bk-copy'){
+    var js=JSON.stringify({lib:LIB,quotes:QUOTES,S:S});var ta=$('bk');ta.value=js;copyText(js,ta,$('bk-note'));return;
+  }
+  if(b.id==='bk-restore'){
+    try{
+      var dd=JSON.parse($('bk').value);
+      if(!dd||!dd.lib||!dd.lib.filaments||!dd.lib.printers||!dd.lib.channels||!dd.lib.settings)throw new Error('x');
+      LIB=dd.lib;QUOTES=Array.isArray(dd.quotes)?dd.quotes:[];S=dd.S&&dd.S.lines?dd.S:newS(LIB);CUR=null;save();renderQuotes();$('bk-note').textContent='Dados restaurados.';
+    }catch(err){$('bk-note').textContent='Texto inválido. Cole o backup completo, do início ao fim.';}
+    return;
+  }
+});
+function copyText(text,ta,note){
+  function fallback(){ta.focus();ta.select();note.textContent='Selecionado. Use Ctrl+C (ou Copiar no celular).';}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){note.textContent='Copiado.';},fallback);}
+    else fallback();
+  }catch(e){fallback();}
+}
+function saveQuote(){
+  var R=compute(S,LIB);if(!R.ok){return;}
+  var rec={id:CUR||uid(),date:new Date().toISOString(),name:S.name,client:S.client,qty:R.q,price:R.P,total:R.lotTotal,lotProfit:R.lotProfit,S:JSON.parse(JSON.stringify(S))};
+  var idx=QUOTES.map(function(x){return x.id;}).indexOf(rec.id);
+  if(idx>=0)QUOTES[idx]=rec;else QUOTES.unshift(rec);
+  CUR=rec.id;save();
+  var btn=$('btn-save');btn.textContent='Salvo ✓';setTimeout(function(){btn.textContent='Atualizar orçamento';},1400);
+}
+
+/* ---------- salvar resumo em imagem ---------- */
+var SYMP=[['M32 44C32 28.54 44.54 16 60 16C75.46 16 88 28.54 88 44V74.04C73.49 84.16 64 100.97 64 120V161C64 168.97 68.06 176 74.22 180.13C70.05 182.59 65.19 184 60 184C44.54 184 32 171.46 32 156Z','#FF4D8D'],['M64 120C64 100.97 73.49 84.16 88 74.04V156C88 166.27 82.47 175.25 74.22 180.13C68.06 176 64 168.97 64 161Z','#133B61'],['M74.22 180.13C82.47 175.25 88 166.27 88 156V74.04C93.57 70.16 99.87 67.26 106.66 65.6C112.02 78.74 124.93 88 140 88C147.69 88 154.81 85.59 160.66 81.49C170.17 91.53 176 105.08 176 120V161C176 173.7 165.7 184 153 184C140.3 184 130 173.7 130 161V128C130 122.48 125.52 118 120 118C114.48 118 110 122.48 110 128V161C110 173.7 99.7 184 87 184C82.27 184 77.88 182.57 74.22 180.13Z','#13C2B0'],['M160.66 81.49C154.81 85.59 147.69 88 140 88C124.93 88 112.02 78.74 106.66 65.6C110.93 64.55 115.4 64 120 64C136.01 64 150.45 70.72 160.66 81.49Z','#139108'],['M104 52C104 32.12 120.12 16 140 16C159.88 16 176 32.12 176 52C176 64.2 169.93 74.98 160.66 81.49C150.45 70.72 136.01 64 120 64C115.4 64 110.93 64.55 106.66 65.6C104.94 61.4 104 56.81 104 52Z','#FFBE0B']];
+var IMGC={fil:'#FF4D8D',en:'#FFBE0B',mach:'#4F8FD6',fail:'#B5476B',lab:'#13C2B0',ext:'#9B8FD0',fees:'#8C84A6',profit:'#35D07F'};
+function statList(R){
+  var a=[['Custo final',money(R.cost)],['Preço mínimo (lucro zero)',money(R.minPrice)],['Lucro bruto (preço − custo)',money(R.gross)],
+    [R.mode==='markup'?'Markup da faixa de '+R.tier.q+' un.':'Markup resultante',pct(R.markup)],
+    ['Lucro por hora de máquina',isFinite(R.perHour)?money(R.perHour):'—'],['Prazo de produção',R.days+(R.days===1?' dia':' dias')]];
+  if(R.q>1){a.push(['Total do lote ('+R.q+' un.)',money(R.lotTotal)]);a.push(['Lucro do lote',money(R.lotProfit)]);}
+  return a;
+}
+function paintSummary(ctx,R,H){
+  var W=1080,P=64,BG='#1B1230',INK='#F7F1E6',MU='#B9AFCF',LN='rgba(247,241,230,0.16)',LAB='#13C2B0',GOOD='#35D07F',BAD='#FF8A7E';
+  function T(s,x,y,font,col,al){ctx.font=font;ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);}
+  function fit(s,font,max){ctx.font=font;if(ctx.measureText(s).width<=max)return s;while(s.length>1&&ctx.measureText(s+'…').width>max)s=s.slice(0,-1);return s+'…';}
+  function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  var y=P;
+  /* logo: símbolo + holanda lab */
+  var s=76/168;ctx.save();ctx.translate(P-32*s,y-16*s);ctx.scale(s,s);
+  SYMP.forEach(function(p){ctx.fillStyle=p[1];ctx.fill(new Path2D(p[0]));});ctx.restore();
+  var wx=P+144*s+24,wy=y+56;
+  T('holanda',wx,wy,'300 62px Outfit, sans-serif',INK);
+  ctx.font='300 62px Outfit, sans-serif';var hw=ctx.measureText('holanda ').width;
+  T('lab',wx+hw,wy,'600 62px Outfit, sans-serif',LAB);
+  T('PRECIFICADOR',W-P,y+22,'500 20px "DM Mono", monospace',MU,'right');
+  T(new Date().toLocaleDateString('pt-BR'),W-P,y+52,'400 20px "DM Mono", monospace',MU,'right');
+  y+=76+40;ctx.fillStyle=LN;ctx.fillRect(P,y,W-2*P,2);y+=60;
+  /* peça */
+  T(fit(S.name||'Peça impressa em 3D','600 54px Outfit, sans-serif',W-2*P),P,y,'600 54px Outfit, sans-serif',INK);
+  y+=44;
+  var meta=[];if(S.client)meta.push(S.client);meta.push(R.q+(R.q===1?' unidade':' unidades'));meta.push(R.ch.name||'');
+  T(fit(meta.filter(Boolean).join('  ·  '),'400 26px "Instrument Sans", sans-serif',W-2*P),P,y,'400 26px "Instrument Sans", sans-serif',MU);
+  y+=72;
+  /* preço */
+  T(R.q>1?'PREÇO SUGERIDO POR PEÇA ('+R.q+' UN.)':'PREÇO SUGERIDO POR PEÇA',P,y,'500 22px "DM Mono", monospace',MU);
+  y+=130;
+  T('R$',P,y-8,'500 54px Outfit, sans-serif',MU);
+  T(money(R.P).replace(/^R\$\s?/,''),P+98,y,'600 138px Outfit, sans-serif',INK);
+  y+=64;
+  var pc=R.profit>=0?GOOD:BAD;
+  ctx.font='400 26px "Instrument Sans", sans-serif';
+  var l1='Lucro líquido  ',l2='Margem real  ';
+  T(l1,P,y,'400 26px "Instrument Sans", sans-serif',MU);var x2=P+ctx.measureText(l1).width;
+  T(money(R.profit),x2,y,'500 26px "DM Mono", monospace',pc);ctx.font='500 26px "DM Mono", monospace';x2+=ctx.measureText(money(R.profit)).width+44;
+  T(l2,x2,y,'400 26px "Instrument Sans", sans-serif',MU);ctx.font='400 26px "Instrument Sans", sans-serif';x2+=ctx.measureText(l2).width;
+  T(pct(R.margin),x2,y,'500 26px "DM Mono", monospace',pc);
+  y+=56;
+  /* barra de composição */
+  var vals={fil:R.parts.fil,en:R.parts.en,mach:R.parts.mach,fail:R.parts.fail,lab:R.parts.lab,ext:R.parts.ext,fees:R.fees+R.tax,profit:Math.max(0,R.profit)};
+  var bw=W-2*P,bh=60;ctx.save();rrect(P,y,bw,bh,16);ctx.clip();ctx.fillStyle='rgba(247,241,230,0.08)';ctx.fillRect(P,y,bw,bh);
+  var bx=P,tot=0;SEGS.forEach(function(sg){tot+=vals[sg[0]]||0;});
+  SEGS.forEach(function(sg){var v=vals[sg[0]]||0;if(v<=0.0001||tot<=0)return;var w=v/tot*bw;ctx.fillStyle=IMGC[sg[0]];ctx.fillRect(bx,y,Math.max(w-3,1),bh);bx+=w;});
+  ctx.restore();y+=bh+30;
+  /* legenda */
+  SEGS.forEach(function(sg){
+    var shown=sg[0]==='profit'?R.profit:vals[sg[0]];
+    ctx.fillStyle=IMGC[sg[0]];rrect(P,y+10,24,24,7);ctx.fill();
+    T(sg[1],P+44,y+31,'400 28px "Instrument Sans", sans-serif',INK);
+    T(money(shown),W-P-130,y+31,'400 28px "DM Mono", monospace',INK,'right');
+    T(pct(R.P>0?shown/R.P:0),W-P,y+31,'400 24px "DM Mono", monospace',MU,'right');
+    y+=54;ctx.fillStyle=LN;ctx.fillRect(P,y-2,W-2*P,1);
+  });
+  T('Preço de venda',P+44,y+40,'600 30px "Instrument Sans", sans-serif',INK);
+  T(money(R.P),W-P-130,y+40,'500 30px "DM Mono", monospace',INK,'right');
+  T('100%',W-P,y+40,'400 24px "DM Mono", monospace',MU,'right');
+  y+=84;
+  /* números-chave */
+  var st=statList(R),cw=(W-2*P)/2,rh=108,i;
+  ctx.fillStyle=LN;ctx.fillRect(P,y,W-2*P,2);y+=10;
+  for(i=0;i<st.length;i++){
+    var cx=P+(i%2)*cw,cy=y+Math.floor(i/2)*rh;
+    T(st[i][0],cx,cy+40,'400 23px "Instrument Sans", sans-serif',MU);
+    var bad=(st[i][0]==='Lucro por hora de máquina'&&R.perHour<0)||(st[i][0]==='Lucro do lote'&&R.lotProfit<0);
+    T(st[i][1],cx,cy+86,'600 40px Outfit, sans-serif',bad?BAD:(st[i][0]==='Lucro do lote'?GOOD:INK));
+  }
+  y+=Math.ceil(st.length/2)*rh+30;
+  ctx.fillStyle=LN;ctx.fillRect(P,y,W-2*P,2);y+=50;
+  T('by Rute Holanda',P,y,'400 22px "DM Mono", monospace',MU);
+  T('holanda lab',W-P,y,'600 22px Outfit, sans-serif',LAB,'right');
+  return y+P;
+}
+function saveImage(){
+  var R=compute(S,LIB);if(!R.ok)return;
+  var btn=$('btn-img'),old='Salvar imagem';btn.textContent='Gerando…';
+  var want=['300 40px Outfit','600 40px Outfit','500 24px Outfit','400 24px "Instrument Sans"','500 24px "DM Mono"','400 24px "DM Mono"'];
+  var loads=[];try{if(document.fonts&&document.fonts.load)loads=want.map(function(f){return document.fonts.load(f).catch(function(){});});}catch(e){}
+  Promise.all(loads).then(function(){
+    var m=document.createElement('canvas');m.width=1080;m.height=4000;
+    var H=paintSummary(m.getContext('2d'),R,4000);
+    var c=document.createElement('canvas'),k=2;c.width=1080*k;c.height=H*k;
+    var ctx=c.getContext('2d');ctx.scale(k,k);paintSummary(ctx,R,H);
+    c.toBlob(function(blob){
+      btn.textContent=old;
+      if(!blob)return;
+      var slug=String(S.name||'peca').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'peca';
+      var name='holanda-lab-'+slug+'.png';
+      var dl=(window.claude&&window.claude.use)?window.claude.use('downloads'):Promise.resolve(null);
+      Promise.resolve(dl).then(function(d){
+        if(d){return d.save({filename:name,data:blob});}
+        var url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      }).catch(function(){});
+    },'image/png');
+  });
+}
+
+/* ---------- início ---------- */
+load();
+if(!location.hash)history.replaceState(null,'','#calculadora');
+show();
+setInterval(function(){var b=$('btn-save');if(b&&b.textContent!=='Salvo ✓')b.textContent=CUR&&QUOTES.some(function(x){return x.id===CUR;})?'Atualizar orçamento':'Salvar orçamento';},600);
+})();
+</script>
+</body>
+</html>
