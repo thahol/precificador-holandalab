@@ -919,6 +919,21 @@ function saveImage(){
 
 /* ---------- início ---------- */
 load();
+/* abrir com dados pré-preenchidos: ?nome=Peça&tempo=1h27&gramas=14,86&qtd=1&cliente=Nome */
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(!(q.has('tempo')||q.has('gramas')||q.has('nome')))return;
+    S=newS(LIB);CUR=null;
+    if(q.has('nome'))S.name=q.get('nome');
+    if(q.has('cliente'))S.client=q.get('cliente');
+    if(q.has('qtd'))S.qty=Math.max(1,Math.round(num(q.get('qtd')))||1);
+    if(q.has('tempo'))S.timeStr=q.get('tempo');
+    if(q.has('gramas')&&S.lines[0])S.lines[0].grams=num(q.get('gramas'));
+    save();
+    history.replaceState(null,'',location.pathname+(location.hash||'#calculadora'));
+  }catch(e){}
+})();
 if(!location.hash)history.replaceState(null,'','#calculadora');
 show();
 setInterval(function(){var b=$('btn-save');if(b&&b.textContent!=='Salvo ✓')b.textContent=CUR&&QUOTES.some(function(x){return x.id===CUR;})?'Atualizar orçamento':'Salvar orçamento';},600);
