@@ -330,9 +330,9 @@ function defLib(){return{
     {id:'c4',name:'Elo7',comm:18,fee:0}],
   /* markup sobre o custo final por faixa de quantidade, como na planilha */
   tiers:[
-    {id:'t1',q:1,m:610},{id:'t2',q:5,m:250},{id:'t3',q:10,m:200},{id:'t4',q:25,m:150},{id:'t5',q:50,m:120},
+    {id:'t1',q:1,m:300},{id:'t2',q:5,m:250},{id:'t3',q:10,m:200},{id:'t4',q:25,m:150},{id:'t5',q:50,m:120},
     {id:'t6',q:100,m:100},{id:'t7',q:500,m:80},{id:'t8',q:1000,m:70},{id:'t9',q:2500,m:60}],
-  tiersVer:2,
+  tiersVer:3,
   settings:{company:'Holanda Lab',tariff:0.40,rate:25,fail:0,waste:0,tax:20,taxBase:'cost',margin:40,round:'none',laborPct:20,mode:'markup',hday:24,setupH:12}
 };}
 function newS(lib){
@@ -357,7 +357,7 @@ function load(){
     var d=JSON.parse(raw);
     if(d&&d.lib&&d.lib.filaments&&d.lib.printers&&d.lib.channels&&d.lib.settings){
       LIB=d.lib;var dl=defLib();
-      if(!LIB.tiers||(LIB.tiers[0]&&LIB.tiers[0].m===undefined)||LIB.tiersVer!==2){LIB.tiers=dl.tiers;LIB.tiersVer=2;}
+      if(!LIB.tiers||(LIB.tiers[0]&&LIB.tiers[0].m===undefined)||LIB.tiersVer!==3){LIB.tiers=dl.tiers;LIB.tiersVer=3;}
       LIB.settings=Object.assign({},dl.settings,LIB.settings);
       if(LIB.settings.company==='STEPHAN COMERCIO VAREJISTA LTDA')LIB.settings.company='Holanda Lab';
     }
